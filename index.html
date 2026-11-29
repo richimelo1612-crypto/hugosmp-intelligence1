@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="HugoSMP Intelligence – Marktübersicht und manuelle Analysen">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>HugoSMP Intelligence</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d19;--panel:#111a2b;--panel2:#172238;--line:#263550;--muted:#9aabc5;--text:#eef4ff;--blue:#5ca8ff;--green:#42d6a0;--yellow:#f6c766}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 90% -10%,#1d3762 0%,transparent 55%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px 18px 16px;position:sticky;top:0;background:#080d19ed;backdrop-filter:blur(16px);z-index:2;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#62b5ff,#7168ff);display:grid;place-items:center;font-weight:900;color:#061020}
+    h1{font-size:19px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    main{padding:17px 15px 40px;max-width:760px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700}
+    .pill{border:1px solid #315078;color:#b9d8ff;padding:6px 9px;border-radius:999px;font-size:11px}
+    .hero{background:linear-gradient(135deg,#142746,#111a2b 65%);border:1px solid #2a4266;border-radius:19px;padding:18px;margin-bottom:14px}
+    .hero h2{font-size:22px;margin:7px 0}.hero p{color:#b4c3d9;line-height:1.45;margin:0 0 14px}
+    button{border:0;border-radius:12px;background:var(--blue);color:#071326;font-weight:750;padding:12px 15px;font-size:14px}
+    button.secondary{background:#22334e;color:#e4efff;border:1px solid #344b6c}
+    button:disabled{opacity:.55}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+    .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
+    .stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:5px}
+    .section-title{font-size:16px;margin:23px 0 10px}.cards{display:grid;grid-template-columns:1fr;gap:10px}
+    .card h3{margin:0 0 6px;font-size:15px}.card p{color:var(--muted);font-size:13px;line-height:1.45;margin:0}
+    .tag{display:inline-block;font-size:10px;color:#b9d8ff;background:#1a3150;border-radius:7px;padding:4px 7px;margin-bottom:8px}
+    .notice{font-size:12px;line-height:1.5;color:#aabbd2;background:#101a2a;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:13px}
+    nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0}
+    nav button{padding:10px 4px;font-size:11px;background:#172238;color:#cbd9ee;border:1px solid #293b58}
+    nav button.active{background:#214a78;color:white;border-color:#4b91d4}
+    .panel{display:none}.panel.active{display:block}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .muted{color:var(--muted)}.small{font-size:12px}
+    input,select{width:100%;background:#0b1424;border:1px solid #30415d;border-radius:10px;color:var(--text);padding:11px;font:inherit;margin:5px 0 12px}
+    label{font-size:12px;color:#b9c9df}
+    .itemline{padding:11px 0;border-bottom:1px solid #24334b}.itemline:last-child{border:0}
+    footer{text-align:center;color:#71839e;font-size:11px;padding:25px 0}
+    @media(min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:23px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">H</div><div><h1>HugoSMP Intelligence</h1><p>Dein manueller Markt- und Investmentüberblick</p></div></div>
+</header>
+<main>
+  <div class="topline"><span class="eyebrow">MARKET CONTROL</span><span class="pill">MANUELL · KEINE ALARME</span></div>
+  <section class="hero">
+    <div class="eyebrow">Dashboard</div>
+    <h2>Behalte den Markt im Blick.</h2>
+    <p>Preise prüfen, Chancen bewerten und deine nächsten Schritte planen – direkt auf dem iPhone.</p>
+    <button id="refresh">Analyse aktualisieren</button>
+    <span id="refreshStatus" class="small muted" style="margin-left:8px">Noch keine Live-Daten verbunden</span>
+  </section>
+  <div class="grid">
+    <div class="stat"><span>Marktstatus</span><strong>Vorbereitung</strong></div>
+    <div class="stat"><span>Datenquelle</span><strong>HugoSMP</strong></div>
+    <div class="stat"><span>Analysen</span><strong>8 Bereiche</strong></div>
+    <div class="stat"><span>Modus</span><strong>Manuell</strong></div>
+  </div>
+  <nav aria-label="Bereiche">
+    <button class="active" data-tab="overview">Übersicht</button>
+    <button data-tab="market">Markt</button>
+    <button data-tab="profit">Profit</button>
+    <button data-tab="portfolio">Portfolio</button>
+  </nav>
+  <section id="overview" class="panel active">
+    <h2 class="section-title">Deine Analysebereiche</h2>
+    <div class="cards">
+      <article class="card"><span class="tag">PREISE</span><h3>Marktanalyse</h3><p>Preisentwicklung, Angebot, Nachfrage und verfügbare Marktdaten.</p></article>
+      <article class="card"><span class="tag">HANDEL</span><h3>Reselling-Scanner</h3><p>Kauf- und Verkaufspreise gegenüberstellen und mögliche Margen berechnen.</p></article>
+      <article class="card"><span class="tag">PRODUKTION</span><h3>Farm-Analyst</h3><p>Baukosten, Ertrag, laufender Aufwand und Amortisation vergleichen.</p></article>
+      <article class="card"><span class="tag">BAUPLÄNE</span><h3>Schematic-Datenbank</h3><p>Farm-Konzepte sammeln und Bauaufwand dokumentieren.</p></article>
+      <article class="card"><span class="tag">SPAWNER</span><h3>Spawner-Markt</h3><p>Spawner-Angebote und mögliche Erträge getrennt bewerten.</p></article>
+      <article class="card"><span class="tag">KAPITAL</span><h3>Investitionen</h3><p>Chancen, Risiken, Kapitalbindung und mögliche Rendite einschätzen.</p></article>
+      <article class="card"><span class="tag">VERMÖGEN</span><h3>Portfolio</h3><p>Bestände und Einstandswerte eintragen, um dein Vermögen zu verfolgen.</p></article>
+      <article class="card"><span class="tag">KI-BERATER</span><h3>Marktberater</h3><p>Erklärungen und Bewertungen auf Basis tatsächlich verfügbarer Daten.</p></article>
+    </div>
+  </section>
+  <section id="market" class="panel">
+    <h2 class="section-title">Markt & Preisrechner</h2>
+    <div class="card">
+      <p class="muted small">Noch keine verifizierten Live-Preise geladen. Du kannst Angebote vorläufig selbst eintragen.</p>
+      <label for="item">Gegenstand</label><input id="item" placeholder="z. B. Ancient Scrap">
+      <div class="grid">
+        <div><label for="buy">Kaufpreis pro Stück</label><input id="buy" type="number" min="0" step="any" placeholder="0"></div>
+        <div><label for="sell">Verkaufspreis pro Stück</label><input id="sell" type="number" min="0" step="any" placeholder="0"></div>
+      </div>
+      <label for="qty">Menge</label><input id="qty" type="number" min="1" step="1" value="1">
+      <button id="calc">Berechne Gewinn</button>
+      <div id="calcResult" class="notice">Trage Werte ein, um den möglichen Gewinn zu berechnen.</div>
+    </div>
+    <div class="notice">Wichtig: Eingetragene Werte sind manuelle Angaben und keine bestätigten HugoSMP-Marktdaten.</div>
+  </section>
+  <section id="profit" class="panel">
+    <h2 class="section-title">Profit & Chancen</h2>
+    <div class="card"><h3>Reselling</h3><p>Vergleiche Einkauf und Verkauf. Gebühren, Nachfrage und Verkaufsdauer müssen später ergänzt werden.</p></div>
+    <div class="card" style="margin-top:10px"><h3>Farm-Rendite</h3><p>Die Farm-Analyse wird mit Baukosten, Ertrag pro Stunde und Betriebszeit aufgebaut.</p></div>
+    <div class="card" style="margin-top:10px"><h3>Investitionsprüfung</h3><p>Wir trennen belegte Werte, Berechnungen und Schätzungen klar voneinander.</p></div>
+  </section>
+  <section id="portfolio" class="panel">
+    <h2 class="section-title">Portfolio</h2>
+    <div class="card">
+      <p class="muted small">Trage Bestände ein. Diese erste Version speichert noch nichts dauerhaft.</p>
+      <label for="asset">Item / Vermögenswert</label><input id="asset" placeholder="z. B. Ancient">
+      <label for="amount">Menge</label><input id="amount" type="number" min="0" step="any" placeholder="z. B. 100">
+      <label for="value">Geschätzter Gesamtwert</label><input id="value" type="number" min="0" step="any" placeholder="z. B. 1000000">
+      <button class="secondary" id="portfolioAdd">Eintrag anzeigen</button>
+      <div id="portfolioResult" class="notice">Noch keine Einträge.</div>
+    </div>
+  </section>
+  <div class="notice"><strong>Transparenz:</strong> Dies ist Version 0.1 mit funktionsfähigem Grundgerüst und Rechner. Es enthält noch keine Live-Marktdaten oder historische Kursdaten. Die Verbindung zur Website wird erst ergänzt, nachdem deren tatsächlich verfügbare Daten/API geprüft wurden.</div>
+  <footer>HugoSMP Intelligence · Version 0.1 · Keine Hintergrundscans, keine Benachrichtigungen</footer>
+</main>
+<script>
+  const tabs=[...document.querySelectorAll('nav button')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+  document.getElementById('calc').addEventListener('click',()=>{
+    const buy=Number(document.getElementById('buy').value),sell=Number(document.getElementById('sell').value),qty=Number(document.getElementById('qty').value)||0;
+    const out=document.getElementById('calcResult');
+    if(!Number.isFinite(buy)||!Number.isFinite(sell)||buy<0||sell<0||qty<=0||document.getElementById('buy').value===''||document.getElementById('sell').value===''){out.textContent='Bitte gültige Kauf-, Verkaufspreise und eine Menge größer 0 eingeben.';return;}
+    const profit=(sell-buy)*qty,investment=buy*qty,margin=investment>0?(profit/investment)*100:0;
+    out.innerHTML=`<strong>Gesamtgewinn/-verlust: ${profit.toLocaleString('de-DE',{maximumFractionDigits:2})}</strong><br>Einsatz: ${investment.toLocaleString('de-DE',{maximumFractionDigits:2})}<br>Marge auf Einkauf: ${margin.toLocaleString('de-DE',{maximumFractionDigits:2})} %`;
+  });
+  document.getElementById('portfolioAdd').addEventListener('click',()=>{
+    const name=document.getElementById('asset').value.trim(),amount=document.getElementById('amount').value,value=document.getElementById('value').value;
+    document.getElementById('portfolioResult').textContent=name&&amount!==''&&value!==''?`${name}: ${Number(amount).toLocaleString('de-DE')} Stück · Gesamtwert ${Number(value).toLocaleString('de-DE')}`:'Bitte alle drei Felder ausfüllen.';
+  });
+  document.getElementById('refresh').addEventListener('click',()=>{
+    const s=document.getElementById('refreshStatus');s.textContent='Live-Datenquelle noch nicht angebunden. Nächster Schritt: Website-Daten prüfen.';
+  });
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
